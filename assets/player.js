@@ -1,10 +1,22 @@
 'use strict';
 
 (() => {
+  // Both the initial play link and native controls can start a recording.
+  const players = document.querySelectorAll('.episode audio');
+  for (const player of players) {
+    player.addEventListener('play', () => {
+      if (player.paused) return;
+      for (const other of players) {
+        if (other !== player && !other.paused) other.pause();
+      }
+    });
+  }
+
   // Attach the MP3 only after activation. Without JavaScript the link opens it directly.
   for (const start of document.querySelectorAll('.audio-start')) {
     const audio = start.parentElement.querySelector('audio');
     const label = start.querySelector('span');
+    const action = label.textContent;
     start.setAttribute('role', 'button');
     start.addEventListener('keydown', event => {
       if (event.key === ' ') {
@@ -25,8 +37,8 @@
         start.hidden = true;
         audio.hidden = false;
         if (focused) audio.focus({preventScroll:true});
-      } catch {
-        label.textContent = 'Retry playback';
+      } catch (error) {
+        label.textContent = error.name === 'AbortError' ? action : 'Retry playback';
       } finally {
         start.removeAttribute('aria-busy');
       }

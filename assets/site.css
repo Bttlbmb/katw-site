@@ -76,7 +76,7 @@ img { display: block; max-width: 100%; height: auto }
 .featured .post-title { font-size: 34px; line-height: 1.4; letter-spacing: -.7px }
 article:hover .post-thumbnail { opacity: .75 }
 article:hover .post-title a { color: var(--blue) }
-.excerpt, .entry.text-page { font-size: 16px; line-height: 1.6; color: #767676 }
+.excerpt, .entry.text-page { font-size: 16px; line-height: 1.6; color: #666 }
 .pagination { display: flex; line-height: 25px; margin-bottom: 15px; font-size: 18px; font-weight: 600 }
 .pagination a[rel=next] { margin-left: auto }
 
@@ -193,7 +193,9 @@ audio { display: block; width: 100%; min-width: 0 }
 .social-links a:hover { color: white }
 .widget { padding: 30px var(--gutter) 20px; color: #666; font-size: 15px }
 .widget-title { margin-bottom: 6px; font-weight: 400; font-size: .9375em; text-transform: uppercase; color: #444 }
-.textwidget p { margin-bottom: 1em }
+.textwidget p + p { margin-top: 1em }
+.textwidget a { text-decoration: underline; text-underline-offset: 2px }
+.more { padding-top: 10px }
 .more a { display: block; padding-block: 10px; line-height: 24px; border-bottom: 1px solid #e4e4e4; color: #666 }
 .more a::before { content: ""; --symbol: var(--minus); color: #ccc; margin-right: 6px; font-size: 12px }
 .more a:hover { color: #444 }

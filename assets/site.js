@@ -47,10 +47,12 @@ document.addEventListener('keydown', event => {
     menuButton.focus();
   }
 });
-document.addEventListener('click', event => {
+function closeMenuOutside(event) {
   if (!mobileMenu.hidden && !mobileMenu.contains(event.target) && !menuButton.contains(event.target)) {
     setMenuOpen(false);
   }
-});
+}
+document.addEventListener('focusin', closeMenuOutside);
+document.addEventListener('click', closeMenuOutside);
 compactLayout.addEventListener('change', updateNavigation);
 updateNavigation();
