@@ -2,14 +2,15 @@
 
 // WordPress short links on a static host. Only navigate to a generated local path.
 const legacy = document.getElementById('wordpress-links');
-if (legacy && ['/', '/index.html', '/index.php'].includes(location.pathname)) {
+const siteRoot = document.querySelector('.site-title a').pathname;
+if (legacy && ['', 'index.html', 'index.php'].some(name => location.pathname === siteRoot + name)) {
   const params = new URLSearchParams(location.search);
   const id = params.get('p') || params.get('page_id');
   const paths = JSON.parse(legacy.textContent);
   if (Object.hasOwn(paths, id)) {
-    location.replace('/' + paths[id] + location.hash);
+    location.replace(siteRoot + paths[id] + location.hash);
   } else if (params.get('s')) {
-    location.replace('/episode-archive/?s=' + encodeURIComponent(params.get('s')));
+    location.replace(siteRoot + 'episode-archive/?s=' + encodeURIComponent(params.get('s')));
   }
 }
 
